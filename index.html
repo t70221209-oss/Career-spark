@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=devicewidth, initial-scale=1.0">
+<title>Career Guidance</
+title>
+<link href="https://
+fonts.googleapis.com/
+css2?
+}
+family=Poppins:wght@40
+0;600&display=swaр"
+rel="stylesheet">
+<style>
+* {box-sizing:borderbox; margin:0; padding:0;
+}
+ body {
+fontfamily:'Poppins',sansserif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:lineargradient(135deg,#fbc2eb,
+#a18cd1);
+overflow-x:hidden;
+}
+.container {
+width:90%;
+max-width:800px;
+background:white;
+}
+border-radius:25px;
+padding:40px;
+box-shadow:0 30px
+60px rgba(0,0,0,0.2);
+overflow:hidden;
+position:relative;
+section {
+display:none;
+position:relative;
+width:100%;
+border-radius:20px;
+padding:20px;
+box-shadow:0 15px
+40px rgba(0,0,0,0.1);
+opacity:0;
+transform:translateX(50p
+x);
+transition: all 0.6s ease;
+section.active {
+display:block; opacity:1;
+transform:translateX(0); }
+section.fade-out {
+opacity:0;
+transform:translatex(-50
+px); }
+h1,h2 {text-align:center;
+color:#7b2cbf; marginbottom:15px; }
+p {text-align:center;
+color:#555; marginbottom:20px; fontsize:16px; }
+label {display:block;
+margin-top:15px; fontweight:600; }
+input, select, textarea {
+width:100%;
+padding:12px;
+margin-top:8px;
+border-radius:12px;
+border:1px solid #ccс;
+font-size:15px;
+transition:0.3s;
+input:focus, select:focus,
+textarea:focus {
+border-color:#9d4edd;
+box-shadow:0 0 10px
+rgba(157,78,221,0.3);
+outline:none;
+}
+textarea {resize:none;
+height:90px; }
+.buttons { display:flex;
+justify-content:spacebetween; margintop:30px; }
+button {
+background:lineargradient(135deg,#c77dff,
+#9d4edd);
+color:white;
+border:none;
+padding:12px 30px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover {
+opacity:0.9;
+transform:scale(1.05); }
+.result-box {
+background:lineargradient(135deg,#ffd6ff,#e7c6ff);
+padding:30px;
+border-radius:20px;
+color:#4a148c;
+box-shadow:0 10px
+30px rgba(0,0,0,0.1);
+text-align:center;
+}
+.center {textalign:center; margintop:20px; }
+.icon {display:block;
+margin:0 auto 15px auto;
+width:50px; height:50px; }.start-dot {display:inlineblock; width:12px;
+height:12px;
+background:#7b2cbf;
+border-radius:50%;
+margin-left:10px;
+animation:bounce 1s
+infinite; }
+@keyframes bounce {
+0%,100% {
+transform:translateY(0); }50% {
+transform:translateY(-8p
+x); }}
+.progress-container{
+width:100%;
+background:#eee;
+height:12px; borderradius:10px; margintop:30px; }
+.progress-bar {
+height:100%; width:0;
+background:#7b2cbf;
+border-radius:10px;
+transition:width 0.5s
+ease; }
+.confetti {
+position:fixed;
+width:10px;
+height:10px;
+background: #fbc2eb;
+pointer-events:none;
+z-index:9999;
+opacity:0.8;
+border-radius:50%;
+}
+@media(maxwidth:600px){ .container
+{ padding:20px; } h1 {
+font-size:24px; } button {
+font-size:14px;
+padding:10px 20px; }}
+</style>
+</head>
+<body>
+<div class="container"
+<!-- Landing Page -->
+<section id="landing"
+class="active">
+<h1>Career Guidance</
+h1>
+<p>Click Start to find
+your ideal career path
+<span class="startdot"></span></p>
+<div
+class="center"><button
+class="start-btn">Start
+</button></div>
+</section>
+<!-- SECTION 1 -->
+<section>
+<img src="https://cdnicons-png.flaticon.com/
+512/3135/3135715.png"
+class="icon">
+<h2> Academic
+Background</h2>
+<label>Which class are
+you currently studying in?
+</label>
+<select id="classLevel">
+<option>Matric (9th /
+10th)</option>
+<option>lntermediate
+(11th /12th)</option>
+<option>Other</option>
+</select>
+<label>Subjects you
+have studied:</label>
+<textarea id="subjects"
+placeholder="Math,
+Physics, Chemistry..."></
+textarea>
+<div
+class="buttons"><span><
+/span><button
+class="next">Next →</
+button></div>
+</section>
+<!-- SECTION 2 -->
+<section>
+<img src="https://cdnicons-png.flaticon.com/
+512/3062/3062634.png"
+class="icon">
+<h2> Subject
+Interest</h2>
+<label>Favourite
+subject:</label><input
+type="text"
+id="favSubject">
+<label>Subject you
+enjoy even when tired:</
+label><input type="text"
+id="enjoySubject">
+<label>Why do you like
+this subject?</
+label><textarea
+id="reasonSubject"></
+textarea>
+<div
+class="buttons"><button
+class="prev"> Back</
+button><button
+class="next">Next →</
+button></div>
+</section>
+<!-- SECTION 3 -->
+<section>
+<img src="https://cdnicons-png.flaticon.com/
+512/3135/3135715.png"
+class="icon">
+<h2> Study Style &
+Personality</h2>
+<label>Preferred study
+method:</label>
+<select
+id="studyMethod">
+<option>Reading
+books</option>
+<option>Solving
+problems</option>
+<option>Practical
+work</option>
+<option>Visual
+learning</option>
+</select>
+<label>Preferred subject
+type:</label>
+<select
+id="subjectType">
+<option>Theory-
+based</option>
+<option>Practical</
+option>
+<option>Mix of both</
+option>
+</select>
+<div
+class="buttons"><button
+class="prev">- Back</
+button><button
+class="next">Next →</
+button></div>
+</section>
+<!-- SECTION 4 -->
+<section>
+<img src="https://cdnicons-png.flaticon.com/
+512/3135/3135715.png"
+class="icon">
+<h2> Interests & Daily
+Life</h2>
+<label>Free-time
+activity:</label>
+<select id="freeTime"
+<option>Computer /
+Mobile</option>
+<option>Designing /
+Writing</option>
+<option>Teaching</
+option>
+<option>Planning /
+Managing</option>
+</select>
+<label>lf you had a free
+day, what would you do?
+</label>
+<textarea
+id="freeDay"></textarea>
+<div
+class="buttons"><button
+class="prev">- Back</
+button><button
+class="next">Next →</
+button></div>
+</section>
+<!-- SECTION 5 -->
+<section>
+<img src="https://cdnicons-png.flaticon.com/
+512/3135/3135715.png"
+class="icon">
+<h2>Q
+h2>
+Self Reflection</
+<label>Natural
+strength:</label>
+<select id="strength">
+<option>Logical
+thinking</option>
+<option>Communication<
+/option>
+<option>Creativity</
+option>
+<option>Memorizing</
+option>
+</select>
+<label>Prefer working:</
+label>
+<select id="workStyle">
+<option>Alone</
+option>
+<option>In a team</
+option>
+</select>
+<div
+class="buttons"><button
+class="prev">- Back</
+button><button
+class="next">Next →</
+button></div>
+</section>
+<!-- FINAL RESULT -->
+<section>
+<h2> Suggested
+Careers</h2>
+<div class="result-box"
+id="resultBox">
+<h3>Career
+Recommendations</h3>
+<div id="careerList"></
+div>
+<p><i>"Your future is
+created by your choicestoday. Believe in
+yourself!" </i></p>
+</div>
+<div
+class="center"><button
+class="prev">- Back</
+button></div>
+</section>
+<div class="progresscontainer"><div
+class="progress-bar"></
+div></div>
+</div>
+<script>
+const sections =
+document.querySelectorA
+II("section");
+const progressBar =
+document.querySelector(".progress-bar");
+let current=0;
+function
+showSection(index,
+fade=true){
+sections.forEach((s,i)=>{s.classList.remove("activ""fade-out");
+if(fade && i===current)
+s.classList.add("fadeout");
+});
+setTimeout(()=>{
+sections.forEach(s=>s.cla
+ssList.remove("active""fa
+de-out"));
+sections[index].classList.
+add("active");
+}, fade?300:0);
+progressBar.style.width
+= ((index)/
+(sections.length-1))*100+"%";
+}// Navigation
+document.querySelector(".startbtn").addEventListener("cl
+ick", ()=>{current=1;
+showSection(current); });
+document.querySelectorA
+II(".next").forEach(btn =<
+btn.addEventListener("click", ()=>{
+if(current<sections.length-1)current++;
+if(current===sections.len
+gth-1) calculateCareers();showSection(current);
+}));
+document.querySelectorA
+II(".prev").forEach(btn =<
+btn.addEventListener("click", ()=>{
+if(current>0) current--;showSection(current);
+}));
+// Career calculation
+function
+calculateCareers(){
+const scores = {
+"Software Engineer":0,
+"UI/UX Designer":0, "Data
+Analyst":0, "Teacher /
+Lecturer":0 };
+const favSub =
+document.getElementByl
+d("favSubject").value.toLo
+werCase();
+const enjoySub =
+document.getElementByl
+d("enjoySubject").value.to
+LowerCase();
+const strength =
+document.getElementByl
+d("strength").value;
+const study =
+document.getElementByl
+d("studyMethod").value;
+const subjectType =
+document.getElementByl
+d("subjectType").value;
+const freeTime =
+document.getElementByl
+d("freeTime").value;
+if(favSub.includes("math")||
+enjoySub.includes("math")||
+subjectType==="Theorybased") scores["Software
+Engineer"]+=2;
+if(favSub.includes("design") ||
+enjoySub.includes("desig
+n") ||
+strength==="Creativity")
+scores["UI/UX Designer"]+=2;
+if(favSub.includes("data")||
+enjoySub.includes("data")
+|| study==="Solving
+problems") scores["Data
+Analyst"]+=2;
+if(favSub.includes("teach") ||
+enjoySub.includes("teach")||
+strength==="Communication") scores["Teacher /
+Lecturer"]+=2;
+if(freeTime==="Computer/ Mobile")
+scores["Software
+Engineer"]+=1;
+if(freeTime==="Designing
+/ Writing") scores["UI/UX
+Designer"]+=1;
+if(freeTime==="Planning
+/ Managing")
+scores["Data Analyst"]
++=1;
+if(freeTime==="Teaching"
+)score["Teacher/
+lecturer"]+=1;if(strength==="Logical
+thinking")
+scores["Software
+Engineer"]+=1;
+if(strength==="Creativity"
+) scores["UI/UX Designer"]+=1;
+if(strength==="Memorizing") scores["Data Analyst"]
++=1;
+if(strength==="Communi
+cation") scores["Teacher
+/ Lecturer"]+=1;
+let total =
+Object.values(scores).reduce((a,b)=>a+b,0);
+if(total === 0) total =1;
+const resultContainer =
+document.getElementByl
+d("careerList");
+resultContainer.innerHТM
+L= "",
+Object.keys(scores).forEach(career=>{
+let percent =
+Math.round((scores[career]/total)*100);
+let div = 
+document.createElement("div");
+div.innerHTML = `<b>$
+}
+{career}</b>: ${percent}
+%;
+resultContainer.appendChild(div);
+});
+launchConfetti();
+}
+// Simple Confetti
+function launchConfetti(){
+for(let i=0;i<100;i++){
+let confetti =
+document.createElement(
+"div");
+confetti.classList.add("co
+nfetti");
+confetti.style.left=Math.random()*window.inner
+Width+"px";
+confetti.style.background
+=`hsI($
+{Math.random()*360},70%
+,60%)`;
+document.body.appendCh
+ild(confetti);
+let anim =
+confetti.animate([
+}
+transform:`translateY(0px
+) rotate(Odeg)`},
+{
+transform:`translateY($
+{window.innerHeight +
+50}px) rotate($
+{Math.random()*720}
+deg)`}
+],{ duration:2000 +
+Math.random()*2000,
+iterations:1,
+easing:"linear" });
+anim.onfinish=()=>
+confetti.remove();
+}
+ }
+ </script>
+ </body>
+ </html>
